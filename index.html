@@ -35,27 +35,25 @@
       justify-content: center;
     }
 
-    /* Top Left HUD (Fully Responsive) */
+    /* Top Left UI HUD */
     .hud {
       position: absolute;
       top: 15px;
       left: 15px;
       z-index: 10;
-      background: rgba(11, 13, 23, 0.65);
+      background: rgba(11, 13, 23, 0.75);
       padding: 12px 18px;
       border-radius: 12px;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-width: calc(100vw - 30px);
       box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
       transition: all 0.3s ease;
     }
 
-    /* Dynamic Date Time Scroller */
     .dt-grid {
       display: flex;
       align-items: center;
@@ -76,7 +74,7 @@
       border: none;
       color: var(--text-muted);
       cursor: pointer;
-      font-size: clamp(0.85rem, 2.5vw, 1.1rem);
+      font-size: clamp(0.85rem, 2vw, 1.1rem);
       padding: 2px 4px;
       line-height: 1;
       transition: color 0.2s, transform 0.1s;
@@ -92,7 +90,7 @@
 
     .dt-val {
       font-family: monospace;
-      font-size: clamp(1.1rem, 3.2vw, 1.6rem);
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
       font-weight: 700;
       color: #fff;
       margin: 1px 0;
@@ -101,7 +99,7 @@
 
     .dt-sep {
       font-family: monospace;
-      font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+      font-size: clamp(0.9rem, 2vw, 1.2rem);
       color: var(--text-muted);
     }
 
@@ -110,7 +108,7 @@
       border: none;
       color: var(--text-main);
       cursor: pointer;
-      font-size: clamp(1rem, 2.8vw, 1.2rem);
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
       margin-left: 4px;
       padding: 4px;
       transition: transform 0.3s, color 0.2s;
@@ -124,14 +122,13 @@
       color: var(--accent-gold);
     }
 
-    /* Sub-texts Readout */
     .sub-texts {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 6px 10px;
+      gap: 6px 12px;
       font-family: Roboto, -apple-system, sans-serif;
-      font-size: clamp(0.7rem, 2vw, 0.85rem);
+      font-size: clamp(0.7rem, 1.5vw, 0.85rem);
       font-weight: 600;
       letter-spacing: 0.5px;
     }
@@ -143,21 +140,137 @@
       white-space: nowrap;
     }
 
+    /* 4-Corner Balanced Widgets */
+    .widget-tr, .widget-br, .widget-bl {
+      position: absolute;
+      z-index: 10;
+      background: rgba(11, 13, 23, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      transition: all 0.3s ease;
+    }
+
+    /* Top Right: Analog Clock Widget (Doubled Size) */
+    .widget-tr {
+      top: 15px;
+      right: 15px;
+      width: clamp(180px, 24vw, 240px);
+      height: clamp(180px, 24vw, 240px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Bottom Right: Moon Phase Widget (Doubled Size) */
+    .widget-br {
+      bottom: 15px;
+      right: 15px;
+      width: clamp(180px, 24vw, 240px);
+      height: clamp(180px, 24vw, 240px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: help;
+    }
+    
+    .widget-br:hover {
+      border-radius: 24px;
+    }
+
+    /* Bottom Left: Location & Ephemeris Widget */
+    .widget-bl {
+      bottom: 15px;
+      left: 15px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: clamp(0.75rem, 1.5vw, 0.85rem);
+      color: var(--text-muted);
+      min-width: 220px;
+    }
+
+    .widget-bl .title {
+      color: var(--accent-silver);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 2px;
+    }
+
+    .widget-bl .info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      white-space: nowrap;
+    }
+
+    .widget-bl .info-row span:last-child {
+      color: #fff;
+      font-family: monospace;
+    }
+
+    .moon-info {
+      position: absolute;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: rgba(11, 13, 23, 0.95);
+      padding: 12px;
+      border-radius: 8px;
+      font-size: clamp(0.75rem, 2vw, 0.85rem);
+      pointer-events: none;
+      text-align: center;
+      width: 150px;
+      right: 110%;
+      bottom: 20px;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+
+    .widget-br:hover .moon-info {
+      opacity: 1;
+    }
+
+    #moon-phase-name {
+      color: var(--accent-silver);
+      font-weight: bold;
+      margin-top: 4px;
+    }
+
     /* Mobile Breakpoint Optimizations */
-    @media (max-width: 600px) {
+    @media (max-width: 768px) {
       .hud {
         top: 10px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: calc(100vw - 20px);
-        max-width: 420px;
-        padding: 8px 12px;
+        left: 10px;
+        right: 140px;
+        padding: 8px 10px;
         gap: 6px;
       }
-
-      .sub-texts {
-        justify-content: center;
-        gap: 4px 12px;
+      .widget-tr {
+        top: 10px;
+        right: 10px;
+        width: clamp(110px, 30vw, 150px);
+        height: clamp(110px, 30vw, 150px);
+      }
+      .widget-bl {
+        display: none;
+      }
+      .widget-br {
+        bottom: 10px;
+        right: 10px;
+        width: clamp(110px, 30vw, 150px);
+        height: clamp(110px, 30vw, 150px);
+      }
+      .moon-info {
+        right: 0;
+        bottom: 115%;
       }
     }
 
@@ -177,22 +290,21 @@
       display: block;
       overflow: visible;
       filter: drop-shadow(0 15px 35px rgba(0,0,0,0.6));
-      transition: all 0.3s ease;
     }
 
-    /* Elements Zodiac Ring Colors */
     .fire-sign { fill: rgba(255, 71, 87, 0.08); }
     .earth-sign { fill: rgba(46, 213, 115, 0.08); }
     .air-sign { fill: rgba(22, 160, 133, 0.08); }
     .water-sign { fill: rgba(30, 144, 255, 0.08); }
 
-    /* SVG Glow Filters */
     .glow-sun { filter: drop-shadow(0px 0px 6px #f3ba2f); }
     .glow-moon { filter: drop-shadow(0px 0px 6px #00f0ff); }
     .glow-asc { filter: drop-shadow(0px 0px 6px #ff4757); }
     
     .ml-text { font-family: "Malayalam MN", "Kartika", sans-serif; transition: all 0.2s ease;}
-    path, line { transition: all 0.2s ease; }
+    
+    #time-ring path, #time-ring line, #time-ring text { transition: all 0.6s ease-in-out; }
+    path, line { transition: stroke 0.2s, fill 0.2s, opacity 0.2s; }
     text { transition: fill 0.2s ease, opacity 0.2s ease; }
   </style>
 </head>
@@ -239,13 +351,53 @@
       <button class="btn-reset" id="btn-live" title="Reset to Now">↺</button>
     </div>
 
-    <!-- Live Positions & Ayanamsa Subtexts -->
     <div class="sub-texts">
       <span style="color: var(--accent-gold);">☉<span id="sun-pos">--</span></span>
       <span style="color: var(--accent-silver);">☽<span id="moon-pos">--</span></span>
       <span style="color: var(--accent-coral);">ASC<span id="asc-pos">--</span></span>
       <span style="color: var(--text-muted);">Aya:<span id="ayanamsha-val">--</span></span>
     </div>
+  </div>
+
+  <!-- Top Right Widget: Analog Clock (Doubled) -->
+  <div class="widget-tr">
+    <svg viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46" fill="rgba(0,0,0,0.2)" stroke="rgba(255,255,255,0.15)" stroke-width="2"/>
+      <g id="analog-ticks"></g>
+      <line id="w-hr" x1="50" y1="50" x2="50" y2="28" stroke="#f3ba2f" stroke-width="3" stroke-linecap="round"/>
+      <line id="w-min" x1="50" y1="50" x2="50" y2="15" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+      <line id="w-sec" x1="50" y1="50" x2="50" y2="10" stroke="#ff4757" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="50" cy="50" r="3.5" fill="#ff4757"/>
+    </svg>
+  </div>
+
+  <!-- Bottom Left Widget: Observer & Ephemeris Info -->
+  <div class="widget-bl">
+    <div class="title">📍 Observer & Ephemeris</div>
+    <div class="info-row">
+      <span>Location:</span>
+      <span>11.25°N, 75.78°E</span>
+    </div>
+    <div class="info-row" style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 4px; margin-top: 2px;">
+      <span>☀️ Sunrise / Sunset:</span>
+      <span id="sun-rise-set">--:-- / --:--</span>
+    </div>
+    <div class="info-row">
+      <span>🌙 Moonrise / Moonset:</span>
+      <span id="moon-rise-set">--:-- / --:--</span>
+    </div>
+  </div>
+
+  <!-- Bottom Right Widget: Moon Phase (Doubled) -->
+  <div class="widget-br">
+    <div class="moon-info">
+      <div id="moon-ill-text">Illumination: --%</div>
+      <div id="moon-phase-name">--</div>
+    </div>
+    <svg viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="38" fill="#0b0d17" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
+      <path id="w-moon-phase-path" fill="#00f0ff" filter="drop-shadow(0px 0px 4px rgba(0,240,255,0.4))"/>
+    </svg>
   </div>
 
   <!-- SVG Circular Astroclock -->
@@ -258,24 +410,18 @@
         </radialGradient>
       </defs>
 
-      <!-- Outer Background Circle -->
       <circle cx="400" cy="400" r="455" fill="url(#centerGrad)" stroke="rgba(255,255,255,0.15)" stroke-width="2" />
 
-      <!-- Rings Generated via JS -->
       <g id="time-ring"></g>
       <g id="month-ring"></g>
       <g id="zodiac-ring"></g>
       <g id="nakshatra-ring"></g>
       <g id="degree-ticks" stroke="rgba(255,255,255,0.2)" stroke-width="1"></g>
 
-      <!-- Inner Wheel Divider -->
       <circle cx="400" cy="400" r="230" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" />
       <circle cx="400" cy="400" r="160" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
-
-      <!-- Center Hub -->
       <circle cx="400" cy="400" r="8" fill="#e2e8f0" />
 
-      <!-- Dynamic Celestial Hands -->
       <g id="hand-asc" class="glow-asc">
         <line x1="400" y1="400" x2="400" y2="12" stroke="#ff4757" stroke-width="2.5" stroke-dasharray="6,4" />
         <polygon points="400,-5 393,12 407,12" fill="#ff4757" />
@@ -291,7 +437,7 @@
       <g id="hand-moon" class="glow-moon">
         <line x1="400" y1="400" x2="400" y2="130" stroke="#00f0ff" stroke-width="2.5" />
         <circle cx="400" cy="115" r="12" fill="#0b0d17" stroke="#00f0ff" stroke-width="1.5" />
-        <path id="moon-phase-path" fill="#00f0ff" />
+        <path id="main-moon-phase-path" fill="#00f0ff" />
       </g>
     </svg>
   </div>
@@ -322,7 +468,6 @@
 
     const MONTH_NAMES = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 
-    // Fixed Context Location (Kozhikode, Kerala)
     const observerLat = 11.25;
     const observerLon = 75.78;
     
@@ -330,6 +475,8 @@
     let isRealtime = true;
     let lastRingRotation = null;
     let lastMonthRenderYear = null;
+    let lastTemporalDOY = null;
+    let lastRenderedTimestamp = 0;
 
     function getJulianDate(date) {
       return (date.getTime() / 86400000) + 2440587.5;
@@ -390,22 +537,62 @@
       return (getSunTropicalPosition(jd) - ayanamsha + 360) % 360;
     }
 
-    function getMoonPhasePath(phaseAngle) {
-      const r = 12;
-      const cx = 400;
-      const cy = 115;
+    function formatHoursToTime(decimalHours) {
+      let h = Math.floor(decimalHours);
+      let m = Math.floor((decimalHours - h) * 60);
+      if (h < 0) h += 24;
+      if (h >= 24) h -= 24;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    }
 
+    function getSunTimes(date) {
+      const start = new Date(date.getFullYear(), 0, 0);
+      const N = Math.floor((date - start) / 86400000);
+      const declination = -23.44 * Math.cos((360 / 365) * (N + 10) * Math.PI / 180);
+      const cosOmega = -Math.tan(observerLat * Math.PI / 180) * Math.tan(declination * Math.PI / 180);
+      const omega = Math.acos(cosOmega) * 180 / Math.PI;
+      
+      const standardMeridian = 82.5;
+      const longCorrection = (standardMeridian - observerLon) / 15;
+      const B = (360 / 365) * (N - 81) * Math.PI / 180;
+      const eot = (9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B)) / 60;
+      
+      const solarNoon = 12 + longCorrection - eot;
+      const halfDayHours = omega / 15;
+      
+      return {
+        sunrise: formatHoursToTime(solarNoon - halfDayHours),
+        sunset: formatHoursToTime(solarNoon + halfDayHours)
+      };
+    }
+
+    function getMoonTimes(date, jd) {
+      const sunTrop = getSunTropicalPosition(jd);
+      const moonTrop = getMoonTropicalPosition(jd);
+      const diff = (moonTrop - sunTrop + 360) % 360;
+      
+      const sunTimes = getSunTimes(date);
+      const [sHr, sMin] = sunTimes.sunrise.split(':').map(Number);
+      const sunRiseDecimal = sHr + sMin / 60;
+      
+      const moonRiseDecimal = (sunRiseDecimal + (diff / 360) * 24.84) % 24;
+      const moonSetDecimal = (moonRiseDecimal + 12.42) % 24;
+      
+      return {
+        rise: formatHoursToTime(moonRiseDecimal),
+        set: formatHoursToTime(moonSetDecimal)
+      };
+    }
+
+    function getMoonPhasePath(phaseAngle, cx, cy, r) {
       const rad = phaseAngle * Math.PI / 180;
       const cosA = Math.cos(rad);
       const rx = Math.abs(r * cosA);
-      
       const waxing = phaseAngle <= 180;
 
-      if (Math.abs(phaseAngle - 0) < 0.1 || Math.abs(phaseAngle - 360) < 0.1) {
-        return ""; // New moon
-      }
+      if (Math.abs(phaseAngle - 0) < 0.1 || Math.abs(phaseAngle - 360) < 0.1) return "";
       if (Math.abs(phaseAngle - 180) < 0.1) {
-        return `M ${cx - r} ${cy} A ${r} ${r} 0 1 0 ${cx + r} ${cy} A ${r} ${r} 0 1 0 ${cx - r} ${cy}`; // Full moon
+        return `M ${cx - r} ${cy} A ${r} ${r} 0 1 0 ${cx + r} ${cy} A ${r} ${r} 0 1 0 ${cx - r} ${cy}`;
       }
 
       let d = `M ${cx} ${cy - r} `;
@@ -421,23 +608,44 @@
       return d;
     }
 
+    function getTemporalHoursParams(date) {
+      const start = new Date(date.getFullYear(), 0, 0);
+      const diff = date - start;
+      const N = Math.floor(diff / 86400000);
+      const declination = -23.44 * Math.cos((360 / 365) * (N + 10) * Math.PI / 180);
+      
+      const cosOmega = -Math.tan(observerLat * Math.PI / 180) * Math.tan(declination * Math.PI / 180);
+      const omega = Math.acos(cosOmega) * 180 / Math.PI;
+      
+      return {
+        sunriseAngle: 180 - omega,
+        sunsetAngle: 180 + omega,
+        deltaDay: (2 * omega) / 12,
+        deltaNight: (360 - 2 * omega) / 12
+      };
+    }
+
+    function getTemporalAngle(val, params) {
+      const { sunriseAngle, sunsetAngle, deltaDay, deltaNight } = params;
+      if (val >= 0 && val < 6) return val * deltaNight;
+      if (val >= 6 && val < 18) return sunriseAngle + (val - 6) * deltaDay;
+      if (val >= 18 && val <= 24) return sunsetAngle + (val - 18) * deltaNight;
+      return val * 15;
+    }
+
     function formatSiderealPos(deg) {
       const signIndex = Math.floor(deg / 30) % 12;
       const remDeg = deg % 30;
       const d = Math.floor(remDeg);
       const m = Math.floor((remDeg - d) * 60);
       const s = Math.round((((remDeg - d) * 60) - m) * 60);
-      
       const pad = (n) => String(n).padStart(2, '0');
       return `${pad(d)}°${pad(m)}'${pad(s)}"${ZODIAC_SIGNS[signIndex].symbol}`;
     }
 
     function polarToCartesian(cx, cy, r, deg) {
       const rad = (deg - 90) * Math.PI / 180;
-      return {
-        x: cx + (r * Math.cos(rad)),
-        y: cy + (r * Math.sin(rad))
-      };
+      return { x: cx + (r * Math.cos(rad)), y: cy + (r * Math.sin(rad)) };
     }
 
     function describeArc(cx, cy, rInner, rOuter, startAngle, endAngle) {
@@ -456,69 +664,59 @@
     }
 
     function buildZodiacClockUI() {
+      const cx = 400, cy = 400;
       const timeGroup = document.getElementById("time-ring");
       const monthGroup = document.getElementById("month-ring");
       const ringGroup = document.getElementById("zodiac-ring");
       const nakshatraGroup = document.getElementById("nakshatra-ring");
       const tickGroup = document.getElementById("degree-ticks");
-      const cx = 400, cy = 400;
+
+      const analogTickGroup = document.getElementById("analog-ticks");
+      for (let i = 0; i < 60; i++) {
+        const isHour = i % 5 === 0;
+        const p1 = polarToCartesian(50, 50, isHour ? 40 : 43, i * 6);
+        const p2 = polarToCartesian(50, 50, 46, i * 6);
+        const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        l.setAttribute("x1", p1.x); l.setAttribute("y1", p1.y);
+        l.setAttribute("x2", p2.x); l.setAttribute("y2", p2.y);
+        l.setAttribute("stroke", isHour ? "rgba(255,255,255,0.5)" : "rgba(255,255,255,0.15)");
+        l.setAttribute("stroke-width", isHour ? "2" : "1");
+        analogTickGroup.appendChild(l);
+      }
 
       for (let i = 0; i < 24; i++) {
-        const startDeg = i * 15;
-        const endDeg = (i + 1) * 15;
-        const midDeg = startDeg + 7.5;
-
         const bgPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
         bgPath.setAttribute("id", `time-bg-${i}`);
-        bgPath.setAttribute("d", describeArc(cx, cy, 405, 438, startDeg, endDeg));
         bgPath.setAttribute("fill", "rgba(255, 71, 87, 0)");
         timeGroup.appendChild(bgPath);
 
-        const p1 = polarToCartesian(cx, cy, 405, startDeg);
-        const p2 = polarToCartesian(cx, cy, 438, startDeg);
         const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-        line.setAttribute("x1", p1.x);
-        line.setAttribute("y1", p1.y);
-        line.setAttribute("x2", p2.x);
-        line.setAttribute("y2", p2.y);
+        line.setAttribute("id", `time-line-${i}`);
         line.setAttribute("stroke", "rgba(255,255,255,0.25)");
         line.setAttribute("stroke-width", "1.5");
         timeGroup.appendChild(line);
 
         for(let j = 1; j < 12; j++) {
-          const minDeg = startDeg + (j * 1.25);
           const isQuarter = (j % 3 === 0);
-          const mp1 = polarToCartesian(cx, cy, 405, minDeg);
-          const mp2 = polarToCartesian(cx, cy, isQuarter ? 418 : 412, minDeg);
-          
           const mLine = document.createElementNS("http://www.w3.org/2000/svg", "line");
-          mLine.setAttribute("x1", mp1.x);
-          mLine.setAttribute("y1", mp1.y);
-          mLine.setAttribute("x2", mp2.x);
-          mLine.setAttribute("y2", mp2.y);
+          mLine.setAttribute("id", `time-subline-${i}-${j}`);
           mLine.setAttribute("stroke", isQuarter ? "rgba(255,255,255,0.15)" : "rgba(255,255,255,0.08)");
           mLine.setAttribute("stroke-width", "1");
           timeGroup.appendChild(mLine);
         }
 
-        const rot = midDeg > 90 && midDeg < 270 ? midDeg + 180 : midDeg;
-        const textPos = polarToCartesian(cx, cy, 421.5, midDeg);
         const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
         text.setAttribute("id", `time-text-${i}`);
-        text.setAttribute("x", textPos.x);
-        text.setAttribute("y", textPos.y);
         text.setAttribute("dominant-baseline", "middle");
         text.setAttribute("text-anchor", "middle");
         text.setAttribute("font-size", "20");
         text.setAttribute("font-weight", "600");
         text.setAttribute("letter-spacing", "0.5");
         text.setAttribute("fill", "#94a3b8");
-        text.setAttribute("transform", `rotate(${rot}, ${textPos.x}, ${textPos.y})`);
         text.textContent = String(i).padStart(2, '0');
         timeGroup.appendChild(text);
       }
 
-      // Initial creation of Month Ring DOM structure
       for (let i = 0; i < 12; i++) {
         const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
         path.setAttribute("id", `greg-month-path-${i}`);
@@ -550,8 +748,7 @@
         const symPos = polarToCartesian(cx, cy, 310, midDeg);
         const symText = document.createElementNS("http://www.w3.org/2000/svg", "text");
         symText.setAttribute("id", `zod-sym-${i}`);
-        symText.setAttribute("x", symPos.x);
-        symText.setAttribute("y", symPos.y);
+        symText.setAttribute("x", symPos.x); symText.setAttribute("y", symPos.y);
         symText.setAttribute("dominant-baseline", "middle");
         symText.setAttribute("text-anchor", "middle");
         symText.setAttribute("font-size", "22");
@@ -562,8 +759,7 @@
         const mlPos = polarToCartesian(cx, cy, 335, midDeg);
         const mlText = document.createElementNS("http://www.w3.org/2000/svg", "text");
         mlText.setAttribute("id", `zod-ml-${i}`);
-        mlText.setAttribute("x", mlPos.x);
-        mlText.setAttribute("y", mlPos.y);
+        mlText.setAttribute("x", mlPos.x); mlText.setAttribute("y", mlPos.y);
         mlText.setAttribute("dominant-baseline", "middle");
         mlText.setAttribute("text-anchor", "middle");
         mlText.setAttribute("font-size", "12");
@@ -590,10 +786,8 @@
 
         const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
         line.setAttribute("id", `nak-line-${i}`);
-        line.setAttribute("x1", pInner.x);
-        line.setAttribute("y1", pInner.y);
-        line.setAttribute("x2", pOuter.x);
-        line.setAttribute("y2", pOuter.y);
+        line.setAttribute("x1", pInner.x); line.setAttribute("y1", pInner.y);
+        line.setAttribute("x2", pOuter.x); line.setAttribute("y2", pOuter.y);
         line.setAttribute("stroke", isGandanta ? "rgba(255,107,107,0.7)" : "rgba(0,240,255,0.2)");
         line.setAttribute("stroke-width", isGandanta ? "2.5" : "1");
         nakshatraGroup.appendChild(line);
@@ -603,8 +797,7 @@
         
         const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
         text.setAttribute("id", `nak-text-${i}`);
-        text.setAttribute("x", textPos.x);
-        text.setAttribute("y", textPos.y);
+        text.setAttribute("x", textPos.x); text.setAttribute("y", textPos.y);
         text.setAttribute("dominant-baseline", "middle");
         text.setAttribute("text-anchor", "middle");
         text.setAttribute("font-size", "10");
@@ -622,13 +815,49 @@
         const p2 = polarToCartesian(cx, cy, 290, i);
 
         const tick = document.createElementNS("http://www.w3.org/2000/svg", "line");
-        tick.setAttribute("x1", p1.x);
-        tick.setAttribute("y1", p1.y);
-        tick.setAttribute("x2", p2.x);
-        tick.setAttribute("y2", p2.y);
+        tick.setAttribute("x1", p1.x); tick.setAttribute("y1", p1.y);
+        tick.setAttribute("x2", p2.x); tick.setAttribute("y2", p2.y);
         tick.setAttribute("stroke", isMajor ? "rgba(255,255,255,0.4)" : "rgba(255,255,255,0.1)");
         tick.setAttribute("stroke-width", isMajor ? "1.5" : "0.8");
         tickGroup.appendChild(tick);
+      }
+    }
+
+    function updateTemporalDial(date) {
+      const cx = 400, cy = 400;
+      const params = getTemporalHoursParams(date);
+      
+      for (let i = 0; i < 24; i++) {
+        const startDeg = getTemporalAngle(i, params);
+        const endDeg = getTemporalAngle(i + 1, params);
+        const midDeg = (startDeg + endDeg) / 2;
+
+        const bgPath = document.getElementById(`time-bg-${i}`);
+        bgPath.setAttribute("d", describeArc(cx, cy, 405, 438, startDeg, endDeg));
+
+        const p1 = polarToCartesian(cx, cy, 405, startDeg);
+        const p2 = polarToCartesian(cx, cy, 438, startDeg);
+        const line = document.getElementById(`time-line-${i}`);
+        line.setAttribute("x1", p1.x); line.setAttribute("y1", p1.y);
+        line.setAttribute("x2", p2.x); line.setAttribute("y2", p2.y);
+
+        const span = (endDeg - startDeg + 360) % 360 || 360;
+        const step = span / 12;
+        for(let j = 1; j < 12; j++) {
+          const minDeg = startDeg + (j * step);
+          const isQuarter = (j % 3 === 0);
+          const mp1 = polarToCartesian(cx, cy, 405, minDeg);
+          const mp2 = polarToCartesian(cx, cy, isQuarter ? 418 : 412, minDeg);
+          const mLine = document.getElementById(`time-subline-${i}-${j}`);
+          mLine.setAttribute("x1", mp1.x); mLine.setAttribute("y1", mp1.y);
+          mLine.setAttribute("x2", mp2.x); mLine.setAttribute("y2", mp2.y);
+        }
+
+        const rot = midDeg > 90 && midDeg < 270 ? midDeg + 180 : midDeg;
+        const textPos = polarToCartesian(cx, cy, 421.5, midDeg);
+        const text = document.getElementById(`time-text-${i}`);
+        text.setAttribute("x", textPos.x); text.setAttribute("y", textPos.y);
+        text.setAttribute("transform", `rotate(${rot}, ${textPos.x}, ${textPos.y})`);
       }
     }
 
@@ -641,10 +870,28 @@
       document.getElementById("val-second").textContent = String(date.getSeconds()).padStart(2, '0');
     }
 
+    function updateMoonWidget(phaseAngle) {
+      document.getElementById("main-moon-phase-path").setAttribute("d", getMoonPhasePath(phaseAngle, 400, 115, 12));
+      document.getElementById("w-moon-phase-path").setAttribute("d", getMoonPhasePath(phaseAngle, 50, 50, 38));
+
+      let phaseName = "";
+      if (phaseAngle < 2 || phaseAngle > 358) phaseName = "New Moon";
+      else if (phaseAngle < 88) phaseName = "Waxing Crescent";
+      else if (phaseAngle < 92) phaseName = "First Quarter";
+      else if (phaseAngle < 178) phaseName = "Waxing Gibbous";
+      else if (phaseAngle < 182) phaseName = "Full Moon";
+      else if (phaseAngle < 268) phaseName = "Waning Gibbous";
+      else if (phaseAngle < 272) phaseName = "Last Quarter";
+      else phaseName = "Waning Crescent";
+      
+      const illumination = (0.5 * (1 - Math.cos(phaseAngle * Math.PI / 180)) * 100).toFixed(1);
+      document.getElementById("moon-ill-text").textContent = `Illumination: ${illumination}%`;
+      document.getElementById("moon-phase-name").textContent = phaseName;
+    }
+
     function renderAstroclockAt(date) {
       const jd = getJulianDate(date);
       const ayanamsha = getLahiriAyanamsha(jd);
-
       const sunTrop = getSunTropicalPosition(jd);
       const moonTrop = getMoonTropicalPosition(jd);
       const ascTrop = getAscendantTropical(jd, observerLat, observerLon);
@@ -652,12 +899,15 @@
       const sunSid = (sunTrop - ayanamsha + 360) % 360;
       const moonSid = (moonTrop - ayanamsha + 360) % 360;
       const ascSid = (ascTrop - ayanamsha + 360) % 360;
-
       const phaseAngle = (moonTrop - sunTrop + 360) % 360;
-      const moonPathElem = document.getElementById("moon-phase-path");
-      if (moonPathElem) {
-        moonPathElem.setAttribute("d", getMoonPhasePath(phaseAngle));
-      }
+
+      updateMoonWidget(phaseAngle);
+
+      // Update Rise & Set info in bottom left widget
+      const sunTimes = getSunTimes(date);
+      const moonTimes = getMoonTimes(date, jd);
+      document.getElementById("sun-rise-set").textContent = `${sunTimes.sunrise} / ${sunTimes.sunset}`;
+      document.getElementById("moon-rise-set").textContent = `${moonTimes.rise} / ${moonTimes.set}`;
 
       document.getElementById("hand-sun").setAttribute("transform", `rotate(${sunSid}, 400, 400)`);
       document.getElementById("hand-moon").setAttribute("transform", `rotate(${moonSid}, 400, 400)`);
@@ -669,28 +919,32 @@
       if (ascLabel) {
         ascLabel.textContent = timeStr;
         const textPos = polarToCartesian(400, 400, 460, ascSid);
-        ascLabel.setAttribute("x", textPos.x);
-        ascLabel.setAttribute("y", textPos.y);
+        ascLabel.setAttribute("x", textPos.x); ascLabel.setAttribute("y", textPos.y);
         const rot = ascSid > 90 && ascSid < 270 ? ascSid + 180 : ascSid;
         ascLabel.setAttribute("transform", `rotate(${rot}, ${textPos.x}, ${textPos.y})`);
       }
 
-      // Align time ring rotation to ASC position
-      const timeFraction = date.getHours() + (date.getMinutes() / 60) + (date.getSeconds() / 3600);
-      
-      let ringRotation = (ascSid - (timeFraction * 15)) % 360;
-      if (ringRotation < 0) ringRotation += 360;
-
-      let rotDiff = 0;
-      if (lastRingRotation !== null) {
-        rotDiff = Math.abs(ringRotation - lastRingRotation);
-        if (rotDiff > 180) rotDiff = 360 - rotDiff; 
+      const doy = Math.floor((date - new Date(date.getFullYear(), 0, 0)) / 86400000);
+      if (lastTemporalDOY !== doy) {
+        updateTemporalDial(date);
+        lastTemporalDOY = doy;
       }
 
+      const timeFraction = date.getHours() + (date.getMinutes() / 60) + (date.getSeconds() / 3600);
+      const params = getTemporalHoursParams(date);
+      const currentTempAngle = getTemporalAngle(timeFraction, params);
+      
+      let ringRotation = (ascSid - currentTempAngle) % 360;
+      if (ringRotation < 0) ringRotation += 360;
+      
+      let rotDiff = lastRingRotation !== null ? Math.abs(ringRotation - lastRingRotation) : 0;
+      if (rotDiff > 180) rotDiff = 360 - rotDiff; 
+      
       if (lastRingRotation === null || rotDiff > 0.5) {
         for (let i = 0; i < 24; i++) {
-          const startDeg = i * 15;
-          const midDeg = startDeg + 7.5;
+          const sDeg = getTemporalAngle(i, params);
+          const eDeg = getTemporalAngle(i + 1, params);
+          const midDeg = (sDeg + eDeg) / 2;
           const globalPosAngle = (midDeg + ringRotation) % 360;
           const rot = (globalPosAngle > 90 && globalPosAngle < 270) ? midDeg + 180 : midDeg;
           
@@ -704,7 +958,6 @@
       }
 
       document.getElementById("time-ring").setAttribute("transform", `rotate(${ringRotation}, 400, 400)`);
-
       document.getElementById("sun-pos").textContent = formatSiderealPos(sunSid);
       document.getElementById("moon-pos").textContent = formatSiderealPos(moonSid);
       document.getElementById("asc-pos").textContent = formatSiderealPos(ascSid);
@@ -717,24 +970,21 @@
       const currentZodiacIndex = Math.floor(sunSid / 30) % 12;
       const currentNakshatraIndex = Math.floor(moonSid / (360 / 27)) % 27;
 
-      // Dynamic recalculation of Gregorian Month Arc Geometry corresponding to Year Ayanamsa
       const renderYear = date.getFullYear();
       if (lastMonthRenderYear !== renderYear) {
         for (let i = 0; i < 12; i++) {
-          let startDeg = getSunSiderealAtDate(renderYear, i, 1);
-          let endDeg = getSunSiderealAtDate(renderYear, (i + 1) % 12, 1);
-          if (endDeg < startDeg) endDeg += 360;
+          let sDeg = getSunSiderealAtDate(renderYear, i, 1);
+          let eDeg = getSunSiderealAtDate(renderYear, (i + 1) % 12, 1);
+          if (eDeg < sDeg) eDeg += 360;
 
           const gPath = document.getElementById(`greg-month-path-${i}`);
           const gText = document.getElementById(`greg-month-text-${i}`);
-
           if (gPath && gText) {
-            gPath.setAttribute("d", describeArc(400, 400, 350, 390, startDeg, endDeg));
-            const midDeg = (startDeg + endDeg) / 2;
-            const labelPos = polarToCartesian(400, 400, 370, midDeg);
-            gText.setAttribute("x", labelPos.x);
-            gText.setAttribute("y", labelPos.y); 
-            const rot = midDeg > 90 && midDeg < 270 ? midDeg + 180 : midDeg;
+            gPath.setAttribute("d", describeArc(400, 400, 350, 390, sDeg, eDeg));
+            const mDeg = (sDeg + eDeg) / 2;
+            const labelPos = polarToCartesian(400, 400, 370, mDeg);
+            gText.setAttribute("x", labelPos.x); gText.setAttribute("y", labelPos.y); 
+            const rot = mDeg > 90 && mDeg < 270 ? mDeg + 180 : mDeg;
             gText.setAttribute("transform", `rotate(${rot}, ${labelPos.x}, ${labelPos.y})`);
           }
         }
@@ -806,44 +1056,59 @@
       if (unit === 'second') s += delta;
 
       customTime = new Date(y, m, d, h, min, s);
-      renderAstroclockAt(customTime);
+    }
+
+    function masterAnimationLoop() {
+      const systemNow = new Date();
+      if (isRealtime) customTime = systemNow;
+
+      const baseTime = customTime;
+      const ms = isRealtime ? systemNow.getMilliseconds() : 0; 
+      
+      const sec = baseTime.getSeconds() + (ms / 1000);
+      const min = baseTime.getMinutes() + (sec / 60);
+      const hr = (baseTime.getHours() % 12) + (min / 60);
+      
+      document.getElementById('w-sec').setAttribute('transform', `rotate(${sec * 6}, 50, 50)`);
+      document.getElementById('w-min').setAttribute('transform', `rotate(${min * 6}, 50, 50)`);
+      document.getElementById('w-hr').setAttribute('transform', `rotate(${hr * 30}, 50, 50)`);
+      
+      const currentStamp = baseTime.getTime();
+      if (isRealtime) {
+        if (Math.floor(currentStamp / 1000) !== Math.floor(lastRenderedTimestamp / 1000)) {
+          renderAstroclockAt(baseTime);
+          lastRenderedTimestamp = currentStamp;
+        }
+      } else {
+        if (currentStamp !== lastRenderedTimestamp) {
+          renderAstroclockAt(baseTime);
+          lastRenderedTimestamp = currentStamp;
+        }
+      }
+      
+      requestAnimationFrame(masterAnimationLoop);
     }
 
     function init() {
       buildZodiacClockUI();
       customTime = new Date();
-      renderAstroclockAt(customTime);
-
-      setInterval(() => {
-        if (isRealtime) {
-          customTime = new Date();
-          renderAstroclockAt(customTime);
-        }
-      }, 1000);
-
+      
       document.querySelectorAll(".dt-col").forEach(col => {
         const unit = col.getAttribute("data-unit");
-        
         col.addEventListener("wheel", (e) => {
           e.preventDefault();
-          const delta = e.deltaY < 0 ? 1 : -1;
-          adjustTimeUnit(unit, delta);
+          adjustTimeUnit(unit, e.deltaY < 0 ? 1 : -1);
         }, { passive: false });
-
-        col.querySelector(".btn-plus").addEventListener("click", () => {
-          adjustTimeUnit(unit, 1);
-        });
-
-        col.querySelector(".btn-minus").addEventListener("click", () => {
-          adjustTimeUnit(unit, -1);
-        });
+        col.querySelector(".btn-plus").addEventListener("click", () => adjustTimeUnit(unit, 1));
+        col.querySelector(".btn-minus").addEventListener("click", () => adjustTimeUnit(unit, -1));
       });
 
       document.getElementById("btn-live").addEventListener("click", () => {
         isRealtime = true;
         customTime = new Date();
-        renderAstroclockAt(customTime);
       });
+
+      requestAnimationFrame(masterAnimationLoop);
     }
 
     window.addEventListener("DOMContentLoaded", init);
